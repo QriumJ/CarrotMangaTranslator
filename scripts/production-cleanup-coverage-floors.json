@@ -260,6 +260,28 @@
         "pct": 0
       }
     },
+    "src/main/bootstrapGraphicsGpu.ts": {
+      "lines": {
+        "covered": 16,
+        "total": 16,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 16,
+        "total": 16,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 7,
+        "total": 7,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 15,
+        "total": 15,
+        "pct": 100
+      }
+    },
     "src/main/bubbleLayout/assets.ts": {
       "lines": {
         "covered": 11,
@@ -764,6 +786,28 @@
         "covered": 122,
         "total": 175,
         "pct": 69.71
+      }
+    },
+    "src/main/electronStoragePaths.ts": {
+      "lines": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 2,
+        "total": 2,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": 100
       }
     },
     "src/main/errorReport.ts": {
@@ -1490,6 +1534,28 @@
         "covered": 14,
         "total": 28,
         "pct": 50
+      }
+    },
+    "src/main/inpainting/fluxChangeStats.ts": {
+      "lines": {
+        "covered": 35,
+        "total": 35,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 40,
+        "total": 42,
+        "pct": 95.23
+      },
+      "functions": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 33,
+        "total": 51,
+        "pct": 64.7
       }
     },
     "src/main/inpainting/fluxCompositeConstraint.ts": {
@@ -5386,6 +5452,28 @@
         "pct": 73.23
       }
     },
+    "src/main/pipeline/noText.ts": {
+      "lines": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 8,
+        "total": 9,
+        "pct": 88.88
+      }
+    },
     "src/main/pipeline/ocrHints.ts": {
       "lines": {
         "covered": 65,
@@ -6068,6 +6156,28 @@
         "pct": 0
       }
     },
+    "src/main/runtime/compute-gpu-selection.cjs": {
+      "lines": {
+        "covered": 20,
+        "total": 20,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 20,
+        "total": 20,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 3,
+        "total": 3,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 23,
+        "total": 25,
+        "pct": 92
+      }
+    },
     "src/main/runtime/hardware/amd-rocm-target.cjs": {
       "lines": {
         "covered": 37,
@@ -6286,6 +6396,28 @@
         "covered": 61,
         "total": 69,
         "pct": 88.4
+      }
+    },
+    "src/main/runtime/model/model-runtime-compatibility.cjs": {
+      "lines": {
+        "covered": 25,
+        "total": 35,
+        "pct": 71.42
+      },
+      "statements": {
+        "covered": 26,
+        "total": 36,
+        "pct": 72.22
+      },
+      "functions": {
+        "covered": 7,
+        "total": 8,
+        "pct": 87.5
+      },
+      "branches": {
+        "covered": 32,
+        "total": 50,
+        "pct": 64
       }
     },
     "src/main/runtime/model/paddle-model-download.cjs": {
@@ -6594,6 +6726,28 @@
         "covered": 14,
         "total": 18,
         "pct": 77.77
+      }
+    },
+    "src/main/runtime/ocr/bbox-results.cjs": {
+      "lines": {
+        "covered": 17,
+        "total": 17,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 17,
+        "total": 17,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 11,
+        "total": 11,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 23,
+        "total": 30,
+        "pct": 76.66
       }
     },
     "src/main/runtime/ocr/bbox-single-pipeline.cjs": {
@@ -8598,6 +8752,28 @@
         "pct": 81.08
       }
     },
+    "src/main/runtimeCapabilities.ts": {
+      "lines": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 7,
+        "total": 7,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 14,
+        "total": 22,
+        "pct": 63.63
+      }
+    },
     "src/main/runtimeModuleLoader.ts": {
       "lines": {
         "covered": 16,
@@ -9014,6 +9190,28 @@
         "covered": 97,
         "total": 104,
         "pct": 93.26
+      }
+    },
+    "src/main/settings/hardwareVendor.ts": {
+      "lines": {
+        "covered": 8,
+        "total": 8,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 8,
+        "total": 8,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100
       }
     },
     "src/main/settings/llamaRuntimeProfile.ts": {
@@ -12446,6 +12644,28 @@
         "covered": 8,
         "total": 10,
         "pct": 80
+      }
+    },
+    "src/renderer/src/components/gatherText/GatherTextFormatSelectionBar.tsx": {
+      "lines": {
+        "covered": 0,
+        "total": 3,
+        "pct": 0
+      },
+      "statements": {
+        "covered": 0,
+        "total": 4,
+        "pct": 0
+      },
+      "functions": {
+        "covered": 0,
+        "total": 1,
+        "pct": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 8,
+        "pct": 0
       }
     },
     "src/renderer/src/components/gatherText/GatheredPageList.tsx": {
@@ -19136,6 +19356,28 @@
         "pct": 90.27
       }
     },
+    "src/shared/runtimeCapabilities.ts": {
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 0,
+        "total": 0,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": 100
+      }
+    },
     "src/shared/settingsSecrets.ts": {
       "lines": {
         "total": 2,
@@ -24198,6 +24440,28 @@
         "pct": 65.9
       }
     },
+    "src/main/environmentBackup/partialRestore.ts": {
+      "lines": {
+        "covered": 84,
+        "total": 89,
+        "pct": 94.38
+      },
+      "statements": {
+        "covered": 89,
+        "total": 96,
+        "pct": 92.7
+      },
+      "functions": {
+        "covered": 17,
+        "total": 17,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 33,
+        "total": 43,
+        "pct": 76.74
+      }
+    },
     "src/main/environmentBackup/policy.ts": {
       "lines": {
         "covered": 21,
@@ -24262,6 +24526,50 @@
         "covered": 0,
         "total": 14,
         "pct": 0
+      }
+    },
+    "src/main/environmentBackup/salvageLibrary.ts": {
+      "lines": {
+        "covered": 92,
+        "total": 107,
+        "pct": 85.98
+      },
+      "statements": {
+        "covered": 101,
+        "total": 122,
+        "pct": 82.78
+      },
+      "functions": {
+        "covered": 16,
+        "total": 18,
+        "pct": 88.88
+      },
+      "branches": {
+        "covered": 80,
+        "total": 106,
+        "pct": 75.47
+      }
+    },
+    "src/main/environmentBackup/salvagePages.ts": {
+      "lines": {
+        "covered": 66,
+        "total": 94,
+        "pct": 70.21
+      },
+      "statements": {
+        "covered": 71,
+        "total": 104,
+        "pct": 68.26
+      },
+      "functions": {
+        "covered": 9,
+        "total": 10,
+        "pct": 90
+      },
+      "branches": {
+        "covered": 32,
+        "total": 62,
+        "pct": 51.61
       }
     },
     "src/main/environmentBackup/settings.ts": {
@@ -25252,6 +25560,28 @@
         "covered": 8,
         "total": 18,
         "pct": 44.44
+      }
+    },
+    "src/main/inpainting/fluxCaptionGradient.ts": {
+      "lines": {
+        "covered": 46,
+        "total": 46,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 57,
+        "total": 57,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 42,
+        "total": 42,
+        "pct": 100
       }
     },
     "src/main/inpainting/fluxCudaDevice.ts": {
@@ -37574,6 +37904,28 @@
         "pct": 76.47
       }
     },
+    "src/main/outputFailureLog.ts": {
+      "lines": {
+        "covered": 11,
+        "total": 12,
+        "pct": 91.66
+      },
+      "statements": {
+        "covered": 11,
+        "total": 12,
+        "pct": 91.66
+      },
+      "functions": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 5,
+        "total": 7,
+        "pct": 71.42
+      }
+    },
     "src/main/outputPathActivity.ts": {
       "lines": {
         "total": 10,
@@ -41818,6 +42170,28 @@
         "covered": 28,
         "total": 29,
         "pct": 96.55
+      }
+    },
+    "src/main/windowsIntelVulkan.ts": {
+      "lines": {
+        "covered": 13,
+        "total": 13,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 14,
+        "total": 15,
+        "pct": 93.33
+      },
+      "functions": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 15,
+        "total": 17,
+        "pct": 88.23
       }
     },
     "src/main/windowsNativeRuntimeFailure.ts": {
@@ -48066,6 +48440,28 @@
         "covered": 24,
         "total": 37,
         "pct": 64.86
+      }
+    },
+    "src/renderer/src/components/settingsModal/PartialBackupContent.tsx": {
+      "lines": {
+        "covered": 12,
+        "total": 13,
+        "pct": 92.3
+      },
+      "statements": {
+        "covered": 12,
+        "total": 13,
+        "pct": 92.3
+      },
+      "functions": {
+        "covered": 8,
+        "total": 9,
+        "pct": 88.88
+      },
+      "branches": {
+        "covered": 14,
+        "total": 16,
+        "pct": 87.5
       }
     },
     "src/renderer/src/components/settingsModal/SettingsModalFooter.tsx": {
@@ -54556,6 +54952,28 @@
         "covered": 12,
         "total": 12,
         "pct": 100
+      }
+    },
+    "src/shared/intelHardware.ts": {
+      "lines": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "statements": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "functions": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 24,
+        "total": 25,
+        "pct": 96
       }
     },
     "src/shared/internetResearchTypes.ts": {

@@ -595,7 +595,11 @@ describe("production cleanup coverage floor gate", () => {
     // RX 7600 support adds the original measured Windows OCR policy floor.
     // FLUX modes register the original constants, crop tiling and window preparation floors.
     // Local Gemma streaming reuses the existing bounded body reader.
-    expect(scope.existing).toHaveLength(880);
+    // The gathered-text edit toolbar now launches its editor outside the overview.
+    // FLUX alpha-only erasure now uses the original masked-change statistics owner.
+    // Intel device routing retains the measured runtime, hardware and capability floors.
+    // Renderer recovery uses the original graphics-bootstrap and Electron storage floors.
+    expect(scope.existing).toHaveLength(891);
     // Includes global chat, shared actions, OpenCode help, MCP event streams, shared
     // translation instructions and image budget; inherited floors remain unchanged.
     // inherited floors remain unchanged.
@@ -633,7 +637,10 @@ describe("production cleanup coverage floor gate", () => {
     // Native layout and Qwen CPU inference add six process and worker modules.
     // Ruled page headers and the measured scan palette have separate coverage records.
     // Sparse layout transfer and measured paper, ink, and sound restoration.
-    expect(scope.added).toHaveLength(1750);
+    // Constrained FLUX captions add a verified gradient reconstruction.
+    // Retained output failure diagnostics are measured separately from rotating session logs.
+    // Partial backup recovery adds three native modules and the recovery choices view.
+    expect(scope.added).toHaveLength(1758);
     expect(scope.deleted).toHaveLength(12);
   });
 });

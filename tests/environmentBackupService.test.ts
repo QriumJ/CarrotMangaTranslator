@@ -17,6 +17,7 @@ function fixture() {
     connections: [],
   };
   const ports: EnvironmentBackupPorts = {
+    recoverItems: vi.fn(async () => undefined),
     receipt: async () => null,
     status: async () => ({
       summary: { works: 1, pages: 2, bytes: 3 },
@@ -54,10 +55,73 @@ function fixture() {
       order.push("restart");
     }),
   };
-  return { service: new EnvironmentBackupService(ports), ports, order };
+  return {
+    service: new EnvironmentBackupService(ports),
+    ports,
+    order,
+    preview,
+  };
 }
 
 describe("environment backup orchestration", () => {
+  it("protects an applying preview and rejects glossary targets for a full restore", async () => {
+    const { service, ports, preview } = fixture();
+    await service.preview();
+    await expect(
+      service.restore(preview.id, {}, [{ sourceId: "from", workId: "target" }]),
+    ).rejects.toThrow("partial recovery");
+    let finish = () => {};
+    ports.schedule = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const restoring = service.restore(preview.id, {});
+    await expect(service.discard(preview.id)).rejects.toThrow("progress");
+    await expect(service.restore(preview.id, {})).rejects.toThrow("validate");
+    finish();
+    await restoring;
+  });
+  it("commits a partial import once without scheduling an environment replacement", async () => {
+    const { service, ports, preview } = fixture();
+    ports.preview = vi.fn(async () => ({
+      ...preview,
+      partial: { items: [], targets: [], issueCount: 0, issues: [] },
+    }));
+    const ready = await service.preview();
+    await service.restore(preview.id, {}, []);
+    expect(ports.recoverItems).toHaveBeenCalledWith(
+      ready,
+      [],
+      expect.anything(),
+      expect.any(Function),
+    );
+    expect(ports.schedule).not.toHaveBeenCalled();
+    expect(ports.restart).toHaveBeenCalledTimes(1);
+    await expect(service.restore(preview.id, {})).rejects.toThrow("validate");
+  });
+  it("returns the staged ZIP on reopening settings, including during validation", async () => {
+    const { service, ports, preview: ready } = fixture();
+    let complete!: (value: typeof ready) => void;
+    const checking = new Promise<typeof ready>((resolve) => {
+      complete = resolve;
+    });
+    ports.preview = vi.fn(() => checking);
+    const first = service.preview();
+    const repeated = service.preview();
+    expect((await service.status()).pendingPreview).toBeNull();
+    complete(ready);
+    await expect(first).resolves.toEqual(ready);
+    await expect(repeated).resolves.toEqual(ready);
+    await expect(service.status()).resolves.toMatchObject({
+      pendingPreview: ready,
+    });
+    expect(ports.preview).toHaveBeenCalledTimes(1);
+    expect(ports.schedule).not.toHaveBeenCalled();
+    await service.discard(ready.id);
+    expect((await service.status()).pendingPreview).toBeNull();
+  });
   it("only schedules an explicitly validated preview and restarts after scheduling", async () => {
     const { service, ports, order } = fixture();
     await expect(service.restore("unknown", {})).rejects.toThrow("validate");

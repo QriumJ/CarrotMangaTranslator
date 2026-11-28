@@ -878,8 +878,7 @@
     "context": "Page: {{pageName}} (Blocks: {{count}})",
     "keepBlocksHint": "Keep the current block regions and formatting, and refill only the text in each region.",
     "autoBlocksHint": "Remove all existing blocks and detect new ones automatically.",
-    "overwriteTitle": "Existing results are saved as a checkpoint",
-    "overwriteWarning": "After retranslation, one workspace undo restores the previous translation and manual edits."
+    "overwriteTitle": "Existing results are saved as a checkpoint"
   },
   "translateSource": {
     "title": "Add new source",
@@ -2178,6 +2177,10 @@
         "xhigh": "Very high"
       },
       "ocrDevices": {
+        "xpu": {
+          "label": "Intel XPU",
+          "description": "Run HayaiOCR on Intel Arc. PyTorch checks the device on first use."
+        },
         "cuda": {
           "label": "NVIDIA CUDA",
           "description": "Run OCR on an NVIDIA GPU."
@@ -2202,6 +2205,9 @@
         }
       },
       "llamaRuntimes": {
+        "cpu": {
+          "description": "Run the local model on CPU using system memory."
+        },
         "metal": {
           "label": "Apple Metal",
           "description": "Metal llama.cpp runtime for Apple Silicon."
@@ -2246,13 +2252,13 @@
         },
         "vulkan": {
           "label": "Vulkan",
-          "description": "Run on an AMD GPU with Vulkan instead of ROCm. Requires an up-to-date graphics driver."
+          "description": "Use Vulkan on an Intel or AMD GPU with an up-to-date graphics driver."
         }
       },
       "inpaintingModels": {
         "qwen": {
           "label": "Qwen Image 2.1",
-          "description": "Remove lettering from artwork with Qwen Image 2.1 using NVIDIA CUDA, AMD ROCm or Vulkan, or Apple Silicon Metal (macOS 26+)."
+          "description": "Remove lettering with NVIDIA CUDA, AMD ROCm, Intel or AMD Vulkan, or Apple Silicon Metal (macOS 26+)."
         },
         "aot": {
           "label": "AOT minimum",
@@ -2490,6 +2496,8 @@
     },
     "hardware": {
       "summaryTitle": "Auto-detected GPU and active routes",
+      "intelVulkan": "Vulkan is available for Gemma, HunyuanOCR, FLUX and Qwen on this Intel GPU.",
+      "intelCpu": "No Vulkan device was found. CPU is recommended for OCR and text removal.",
       "detectedTitle": "GPU used for auto-detection",
       "detectedUnknown": "GPU information unavailable",
       "memoryValue": "{{memory}} detected memory",
@@ -2758,6 +2766,16 @@
       "review": "Image review"
     },
     "backup": {
+      "partial": {
+        "title": "Partial recovery",
+        "description": "Recover available items into your current library.",
+        "counts": "{{chapters}} chapters · {{pages}} pages · {{terms}} terms and characters",
+        "destination": "Add glossary to",
+        "newWork": "Add as a new work",
+        "keep": "Existing entries are kept when names match.",
+        "details": "Missing or damaged items ({{count}})",
+        "apply": "Add and restart"
+      },
       "title": "Backup and transfer",
       "description": "Move your workspace to another computer with one ZIP file.",
       "includes": "Includes library originals and edits, settings, custom fonts, presets and redaction drafts.",
@@ -2767,9 +2785,12 @@
       "export": "Export backup",
       "import": "Import backup",
       "recover": "Restore previous environment",
-      "ready": "The backup has been verified. It has not been applied to your current library yet.",
       "confirmTitle": "Confirm environment restore",
-      "confirmDescription": "Replace the current library and settings with this backup. Your existing environment will be preserved at the location below. Reconnect external folders and custom models afterward.",
+      "confirmDescription": "Replace your current library and settings with this backup?",
+      "details": "Details",
+      "previousLocation": "Current environment will be saved to",
+      "restoreFrom": "Restore from",
+      "reconnectFolders": "Folders to reconnect",
       "apply": "Restore and restart app",
       "close": "Close",
       "progress": "Processing your environment. Editing is paused until this finishes.",
@@ -2909,7 +2930,8 @@
         "work-share-import": "Shared file import",
         "work-share-export": "Shared file export",
         "environment-backup": "Environment backup",
-        "environment-restore": "Environment restore",
+        "environment-backup-preview": "Verify backup ZIP",
+        "environment-restore": "Schedule backup restore",
         "model-test": "Model check",
         "codex-auth": "ChatGPT account",
         "grok-auth": "Grok Build",
@@ -3628,9 +3650,6 @@
       "offline_access": "Keep approval across sessions"
     }
   },
-  "ocrRecommendation": {
-    "settingsHint": "Change the OCR engine in Settings."
-  },
   "batchEditorCopy": {
     "action": "Action",
     "checkOnly": "Check only",
@@ -3988,8 +4007,6 @@
     "rules": "{{p0}} rules",
     "sequence": "{{p0}} · Sequence",
     "confirmChangesToExistingValues": "Confirm changes to existing values: {{p0}}",
-    "steps": "{{p0}} steps",
-    "pagesStepsStepTasks": "{{p0}} pages × {{p1}} steps = {{p2}} step tasks",
     "inspectionSummary": "{{count}} matches · Inspection only; values remain unchanged.",
     "changeSummary": "Matched {{matched}} · Changed {{changed}} · Unchanged {{unchanged}}",
     "selectedCount": "{{count}} selected",

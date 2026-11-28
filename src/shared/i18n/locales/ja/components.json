@@ -878,8 +878,7 @@
     "context": "ページ: {{pageName}}（{{count}}ブロック）",
     "keepBlocksHint": "現在のブロック領域と書式を保ち、各領域のテキストだけを入れ直します。",
     "autoBlocksHint": "既存のブロックをすべて削除し、自動検出で新しいブロックを作成します。",
-    "overwriteTitle": "既存結果をチェックポイントとして保存します",
-    "overwriteWarning": "再翻訳後、ワークスペースで一度元に戻すと以前の翻訳と手動編集を復元できます。"
+    "overwriteTitle": "既存結果をチェックポイントとして保存します"
   },
   "translateSource": {
     "title": "新しい原稿を追加",
@@ -2178,6 +2177,10 @@
         "xhigh": "非常に高い"
       },
       "ocrDevices": {
+        "xpu": {
+          "label": "Intel XPU",
+          "description": "Intel ArcでHayaiOCRを実行します。初回起動時にPyTorchがデバイスを確認します。"
+        },
         "cuda": {
           "label": "NVIDIA CUDA",
           "description": "NVIDIA GPUでOCRを実行します。"
@@ -2202,6 +2205,9 @@
         }
       },
       "llamaRuntimes": {
+        "cpu": {
+          "description": "システムメモリを使用してローカルモデルをCPUで実行します。"
+        },
         "metal": {
           "label": "Apple Metal",
           "description": "Apple Silicon向けMetal llama.cppランタイムです。"
@@ -2246,13 +2252,13 @@
         },
         "vulkan": {
           "label": "Vulkan",
-          "description": "AMD GPUでROCmの代わりにVulkanを使用します。最新のグラフィックスドライバーが必要です。"
+          "description": "最新のグラフィックスドライバーでIntelまたはAMD GPUのVulkanを使用します。"
         }
       },
       "inpaintingModels": {
         "qwen": {
           "label": "Qwen Image 2.1",
-          "description": "Qwen Image 2.1で選択範囲の原文を除去します。NVIDIA CUDA、AMD ROCm・Vulkan、Apple Silicon Metal (macOS 26+)に対応します。"
+          "description": "NVIDIA CUDA、AMD ROCm、Intel・AMD Vulkan、Apple Silicon Metal（macOS 26以降）で選択範囲の原文を除去します。"
         },
         "aot": {
           "label": "AOT 最小",
@@ -2490,6 +2496,8 @@
     },
     "hardware": {
       "summaryTitle": "自動検出GPUと現在の経路",
+      "intelVulkan": "このIntel GPUでは、Gemma、HunyuanOCR、FLUX、QwenでVulkanを使用できます。",
+      "intelCpu": "Vulkanデバイスが見つかりません。OCRと原文除去にはCPUを推奨します。",
       "detectedTitle": "自動検出の基準GPU",
       "detectedUnknown": "GPU情報を取得できません",
       "memoryValue": "検出メモリ {{memory}}",
@@ -2758,6 +2766,16 @@
       "review": "画像の確認"
     },
     "backup": {
+      "partial": {
+        "title": "部分復元",
+        "description": "復元できる項目を現在のライブラリに追加します。",
+        "counts": "{{chapters}}話 · {{pages}}ページ · 用語と人物 {{terms}}件",
+        "destination": "用語集の追加先",
+        "newWork": "新しい作品として追加",
+        "keep": "同名の用語と人物は既存の内容を保持します。",
+        "details": "欠落・破損した項目（{{count}}件）",
+        "apply": "追加して再起動"
+      },
       "title": "バックアップと移行",
       "description": "ZIPファイル1つで別のパソコンに作業環境を移します。",
       "includes": "ライブラリの原本と編集データ、設定、追加フォント、プリセット、マスクの下書きを含みます。",
@@ -2767,9 +2785,12 @@
       "export": "バックアップを書き出す",
       "import": "バックアップを読み込む",
       "recover": "以前の環境に戻す",
-      "ready": "バックアップの検証が完了しました。現在のライブラリにはまだ適用されていません。",
       "confirmTitle": "環境の復元を確認",
-      "confirmDescription": "現在のライブラリと設定をバックアップの内容に置き換えます。現在の環境は下記の場所に保存します。外部フォルダーとカスタムモデルは再接続が必要です。",
+      "confirmDescription": "現在のライブラリと設定をこのバックアップで置き換えますか？",
+      "details": "詳細",
+      "previousLocation": "現在の環境の保存先",
+      "restoreFrom": "復元元",
+      "reconnectFolders": "再接続するフォルダー",
       "apply": "復元してアプリを再起動",
       "close": "閉じる",
       "progress": "作業環境を処理中です。完了するまで編集を一時停止します。",
@@ -2909,7 +2930,8 @@
         "work-share-import": "共有ファイル読み込み",
         "work-share-export": "共有ファイル書き出し",
         "environment-backup": "環境のバックアップ",
-        "environment-restore": "環境の復元",
+        "environment-backup-preview": "バックアップ ZIP の検証",
+        "environment-restore": "バックアップ復元の予約",
         "model-test": "モデル確認",
         "codex-auth": "ChatGPTアカウント",
         "grok-auth": "Grok Build",
@@ -3628,9 +3650,6 @@
       "offline_access": "次回起動時も承認を維持"
     }
   },
-  "ocrRecommendation": {
-    "settingsHint": "OCRエンジンは設定で変更できます。"
-  },
   "batchEditorCopy": {
     "action": "操作",
     "checkOnly": "検査のみ",
@@ -3988,8 +4007,6 @@
     "rules": "{{p0}}のルール",
     "sequence": "{{p0}} · 連続実行",
     "confirmChangesToExistingValues": "既存の値の変更確認：{{p0}}",
-    "steps": "{{p0}}ステップ",
-    "pagesStepsStepTasks": "{{p0}}ページ × {{p1}}ステップ = {{p2}}件の処理",
     "inspectionSummary": "条件一致 {{count}} · 確認のみで値は変更しません。",
     "changeSummary": "条件一致 {{matched}} · 変更 {{changed}} · 変更なし {{unchanged}}",
     "selectedCount": "{{count}}個選択",
