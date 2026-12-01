@@ -243,7 +243,7 @@ describe("Windows installer clean uninstall option", () => {
     }
     expect(packageJson.dependencies["onnxruntime-web"]).toBe("1.30.0");
     expect(packageJson.dependencies["onnxruntime-node"]).toBe("1.30.0");
-    expect(packageJson.dependencies["@openai/codex"]).toBe("0.167.0");
+    expect(packageJson.dependencies["@openai/codex"]).toBe("0.172.0");
     expect(packageJson.devDependencies).not.toHaveProperty("@openai/codex");
     expect(packageJson.overrides["onnxruntime-node"]?.["adm-zip"]).toBe(
       "^0.6.1",
@@ -278,13 +278,13 @@ describe("Windows installer clean uninstall option", () => {
       "utf8",
     );
 
-    // The base app includes the Intel OCR lock. The installer gets two
-    // additional slots only after verification of its NSIS updater files.
+    // The base app includes the Intel OCR lock and Hayai CUDA library lookup.
+    // The installer gets two additional slots for its verified NSIS updater files.
     expect(packagedRuntimeVerifier).toContain(
       "const MAX_PACKAGED_BYTES = 1080 * 1024 * 1024;",
     );
     expect(packagedRuntimeVerifier).toContain(
-      "const MAX_PACKAGED_FILES = 380;",
+      "const MAX_PACKAGED_FILES = 381;",
     );
     expect(packagedRuntimeVerifier).toContain(
       "const mainRuntimeSmokeMessage = runPackagedMainRuntimeSmoke();",
