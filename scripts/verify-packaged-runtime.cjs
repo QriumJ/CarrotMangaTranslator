@@ -364,19 +364,22 @@ if (
 }
 
 const packageStats = countFiles(unpackedDir);
-const fileBudget = MAX_PACKAGED_FILES + verifyNsisUpdaterFiles();
+const editorialRuntime = verifyEditorialRuntimeFiles();
+const fileBudget =
+  MAX_PACKAGED_FILES + verifyNsisUpdaterFiles() + editorialRuntime.files;
+const byteBudget = MAX_PACKAGED_BYTES + editorialRuntime.bytes;
 if (packageStats.files > fileBudget) {
   throw new Error(
     `Packaged file-count budget exceeded: ${packageStats.files} > ${fileBudget}`,
   );
 }
-if (packageStats.bytes > MAX_PACKAGED_BYTES) {
+if (packageStats.bytes > byteBudget) {
   throw new Error(
     `Packaged size budget exceeded: ${(
       packageStats.bytes /
       1024 /
       1024
-    ).toFixed(1)} MiB > ${MAX_PACKAGED_BYTES / 1024 / 1024} MiB`,
+    ).toFixed(1)} MiB > ${(byteBudget / 1024 / 1024).toFixed(1)} MiB`,
   );
 }
 console.log(onnxResult.stdout.trim());
@@ -395,12 +398,53 @@ console.log(
   `[installer] ${zipSafety.entries} ASCII payload entries, longest relative path ${zipSafety.maxRelativePathLength} chars`,
 );
 
+function verifyEditorialRuntimeFiles() {
+  const { win } = require("../electron-builder.config.cjs");
+  const destinations = new Set([
+    "font-editorial/v9-r2",
+    "f9",
+    "font-editorial-worker",
+  ]);
+  let files = 0;
+  let bytes = 0;
+  for (const { from, to, filter } of win.extraResources) {
+    if (!to || !destinations.has(to)) continue;
+    if (!from || !Array.isArray(filter))
+      throw new Error(`Missing explicit editorial runtime inputs for ${to}`);
+    const destination = join(resourcesDir, to);
+    deepStrictEqual(
+      collectRelativeFiles(destination),
+      [...filter].sort(),
+      `Unexpected packaged editorial runtime inventory in ${to}`,
+    );
+    for (const name of filter) {
+      const packaged = readFileSync(join(destination, name));
+      if (!packaged.equals(readFileSync(resolve(root, from, name)))) {
+        throw new Error(
+          `Packaged editorial runtime differs from its source: ${to}/${name}`,
+        );
+      }
+      if (
+        name.startsWith("model/") ||
+        (to === "font-editorial-worker" && !name.endsWith(".py"))
+      )
+        continue;
+      files++;
+      bytes += packaged.length;
+    }
+  }
+  // R31 ships 36 interpreter/manifest files, 309 native dependency files and
+  // 31 workers (259,715,285 bytes). Model weights use the ordinary app budget.
+  if (files > 376 || bytes > 248 * 1024 * 1024)
+    throw new Error(
+      `Editorial runtime budget exceeded: ${files} files, ${bytes} bytes`,
+    );
+  return { files, bytes };
+}
+
 function verifyNsisUpdaterFiles() {
   const configPath = join(resourcesDir, "app-update.yml");
   const helperPath = join(resourcesDir, "elevate.exe");
-  // Explicit unpacked-directory checks also support electron-builder --dir.
-  if (process.argv[2] && !existsSync(configPath) && !existsSync(helperPath))
-    return 0;
   const actual = require("yaml").parse(readFileSync(configPath, "utf8"));
   const [expected] = require("../electron-builder.config.cjs").publish;
   deepStrictEqual(
