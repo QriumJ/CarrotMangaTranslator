@@ -752,6 +752,12 @@
       "warningCount": "警告 {{count}}件",
       "chapterCount": "{{count}}話",
       "pageCount": "{{count}}ページ",
+      "collisions": {
+        "replace": "同名のファイルを置き換え",
+        "skip": "同名のファイルをスキップ",
+        "cancel": "同名のファイルがあれば出力を中止"
+      },
+      "protectedNames": "指定した出力名が重複すると出力を中止",
       "noOverwrite": "既存ファイルは上書きしません",
       "sample": "ファイル名の例",
       "noIssues": "未完了または処理中のページはありません。",
@@ -3584,7 +3590,8 @@
     "recoveryHint": "会話と添付を保持し、作業記録を確認してから続けます。"
   },
   "chapterBulkDelete": {
-    "title": "話を選んで削除",
+    "moving": "{{count}}話を移動中",
+    "moveHint": "チェックした行をドラッグするか、Alt キーと上下の矢印キーを押して、選択した話を移動します。",
     "listLabel": "{{title}}の話一覧",
     "selection": "{{total}}話中{{count}}話を選択 · {{pages}}ページ",
     "selectChapter": "{{title}}を選択",

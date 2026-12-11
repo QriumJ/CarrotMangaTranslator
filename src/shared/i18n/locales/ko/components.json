@@ -752,6 +752,12 @@
       "warningCount": "경고 {{count}}개",
       "chapterCount": "{{count}}개 화",
       "pageCount": "{{count}}페이지",
+      "collisions": {
+        "replace": "같은 이름의 파일 교체",
+        "skip": "같은 이름의 파일 건너뛰기",
+        "cancel": "같은 이름의 파일이 있으면 출력 취소"
+      },
+      "protectedNames": "직접 지정한 출력명이 겹치면 출력 취소",
       "noOverwrite": "기존 파일 덮어쓰지 않음",
       "sample": "파일명 예시",
       "noIssues": "누락되거나 처리 중인 페이지가 없습니다.",
@@ -3584,7 +3590,8 @@
     "recoveryHint": "대화와 첨부를 유지하고 작업 기록을 확인한 뒤 이어갑니다."
   },
   "chapterBulkDelete": {
-    "title": "화 골라서 삭제",
+    "moving": "{{count}}개 화 이동",
+    "moveHint": "선택한 행을 끌거나 Alt 키와 위아래 방향키를 함께 눌러 선택한 화를 옮깁니다.",
     "listLabel": "{{title}}의 화 목록",
     "selection": "{{total}}화 중 {{count}}화 선택 · {{pages}}페이지",
     "selectChapter": "{{title}} 선택",

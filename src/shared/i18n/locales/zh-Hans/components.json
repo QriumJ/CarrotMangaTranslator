@@ -752,6 +752,12 @@
       "warningCount": "{{count}}个警告",
       "chapterCount": "{{count}}章",
       "pageCount": "{{count}}页",
+      "collisions": {
+        "replace": "替换同名文件",
+        "skip": "跳过同名文件",
+        "cancel": "遇到同名文件时取消导出"
+      },
+      "protectedNames": "自定义输出文件名冲突时取消导出",
       "noOverwrite": "不覆盖现有文件",
       "sample": "文件名示例",
       "noIssues": "未发现未完成或正在处理的页面。",
@@ -3584,7 +3590,8 @@
     "recoveryHint": "保留对话和附件，检查操作记录后继续。"
   },
   "chapterBulkDelete": {
-    "title": "选择章节删除",
+    "moving": "正在移动 {{count}} 个章节",
+    "moveHint": "拖动已勾选的行，或按 Alt 和上下方向键来移动选中的章节。",
     "listLabel": "{{title}} 的章节列表",
     "selection": "已选择 {{count}}/{{total}} 章节 · {{pages}} 页",
     "selectChapter": "选择 {{title}}",

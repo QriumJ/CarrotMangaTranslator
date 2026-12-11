@@ -752,6 +752,12 @@
       "warningCount": "{{count}} warnings",
       "chapterCount": "{{count}} chapters",
       "pageCount": "{{count}} pages",
+      "collisions": {
+        "replace": "Replace files with matching names",
+        "skip": "Skip files with matching names",
+        "cancel": "Cancel on a matching filename"
+      },
+      "protectedNames": "A conflict with a custom output name cancels the export",
       "noOverwrite": "Never overwrites existing files",
       "sample": "Filename example",
       "noIssues": "No incomplete or running pages were found.",
@@ -3584,7 +3590,8 @@
     "recoveryHint": "Keep this conversation and its attachments, check operation records, then continue."
   },
   "chapterBulkDelete": {
-    "title": "Delete selected chapters",
+    "moving": "Moving chapters ({{count}})",
+    "moveHint": "Drag a checked row or press Alt with the Up or Down arrow to move the selected chapters.",
     "listLabel": "Chapters of {{title}}",
     "selection": "{{count}} of {{total}} chapters selected · {{pages}} pages",
     "selectChapter": "Select {{title}}",
