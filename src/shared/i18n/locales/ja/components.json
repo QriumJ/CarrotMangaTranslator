@@ -22,6 +22,7 @@
     "loading": "読み込み中…",
     "original": "元画像",
     "pageCount": "{{count}}ページ",
+    "pageCount_one": "{{count}}ページ",
     "pages": "ページ",
     "preparing": "準備中",
     "rename": "名前を変更",
@@ -158,6 +159,7 @@
       "error": "保存ルールを処理できませんでした"
     },
     "notice": {
+      "appliedAll": "{{count}}件を適用しました。",
       "conflictsOnly": "プレビュー後に変わった{{count}}件は上書きしませんでした。",
       "applied": "{{applied}}件を適用しました。競合でスキップ：{{conflicts}}件",
       "undone": "直前の一括編集を元に戻しました。"
@@ -165,6 +167,7 @@
     "results": {
       "previous": "前の変更候補",
       "next": "次の変更候補",
+      "chooseRule": "ルールを選択または作成すると、結果が表示されます。",
       "noneShort": "結果なし",
       "position": "{{current}} / {{total}}",
       "title": "変更結果",
@@ -1195,6 +1198,7 @@
     },
     "visibleCount": "{{visible}} / {{total}}",
     "blockCount": "{{count}}ブロック",
+    "blockCount_one": "{{count}}ブロック",
     "thumbnailLoadFailed": "プレビュー失敗",
     "more": "ページ操作をさらに表示",
     "moreActions": "{{name}}の操作をさらに表示",
@@ -2649,7 +2653,9 @@
       "unassigned": "未設定",
       "reset": "既定値",
       "clear": "クリア",
-      "conflict": "{{combo}}はすでに「{{label}}」で使用されています。既存のショートカットは変更されていません。",
+      "conflict": "<binding>{{combo}}</binding> キーは「{{label}}」で使用中です。",
+      "defaultConflict": "既定のショートカットに含まれる <binding>{{combo}}</binding> キーは「{{label}}」で使用中です。",
+      "wheelConflict": "<binding>{{combo}}</binding> の操作は「{{label}}」で使用中です。",
       "categories": {
         "view": "表示 / ビュー",
         "tool": "ツール",
@@ -2873,6 +2879,7 @@
   "pageBlocks": {
     "title": "現在のページのブロック",
     "count": "{{count}}個",
+    "count_one": "{{count}}個",
     "needsReview": "要確認",
     "soundEffect": "効果音",
     "inpaintExcluded": "消去対象外",
@@ -2885,6 +2892,7 @@
     "backToList": "ページのブロック一覧へ",
     "selectedCount": "{{count}}個を選択",
     "reviewProgress": "要確認 残り{{count}}件",
+    "reviewProgress_one": "要確認 残り{{count}}件",
     "reviewComplete": "確認項目なし",
     "reviewOnly": "要確認のみ",
     "showAll": "すべて表示",

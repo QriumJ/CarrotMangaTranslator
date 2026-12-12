@@ -1,7 +1,7 @@
 /* The work title is the disclosure control; it fills the row beside rename. */
 .workDisclosure {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   align-items: center;
   gap: var(--sp-1);
   min-width: 0;
@@ -20,6 +20,13 @@
 
 .workDisclosure:hover {
   background: var(--bg-hover);
+}
+
+/* A saved short split can otherwise leave only the sticky selection actions
+   visible. Keep space for rows without changing the user's stored split. */
+.selecting[data-collapsed="false"] {
+  min-height: 50%;
+  container: chapter-selection / size;
 }
 
 .chevron,
@@ -46,6 +53,19 @@
   display: inline-flex;
   flex: 0 0 auto;
   gap: 2px;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  gap: var(--sp-2);
+}
+
+.clearSearch {
+  flex: none;
+  margin-inline-end: calc(var(--sp-1) - var(--ctl-pad-x));
 }
 
 @media (prefers-reduced-motion: reduce) {

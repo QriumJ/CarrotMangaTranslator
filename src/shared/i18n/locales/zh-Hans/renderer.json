@@ -206,8 +206,8 @@
     },
     "importSource": {
       "label": "添加新原稿",
-      "hint": "图像 · 文件夹 · ZIP",
-      "keywords": "import source 添加 新原稿 翻译源"
+      "hint": "图像 · 文件夹 · 压缩包 · PDF · 链接",
+      "keywords": "import source 添加 新原稿 翻译源 ZIP CBZ RAR CBR URL link 网址"
     },
     "batchTranslate": {
       "label": "添加多个章节",
@@ -515,7 +515,7 @@
     }
   },
   "regionTranslation": {
-    "disposeInpainting": "正在为翻译关闭 Flux 图像修复运行时。",
+    "disposeInpainting": "正在为 Gemma 翻译释放图像修复模型。",
     "cancelledSelection": "已取消区域翻译选择。",
     "dragPrompt": "请拖动选择要翻译的区域。",
     "tooSmall": "所选区域太小。",
@@ -530,6 +530,7 @@
   },
   "translation": {
     "errors": {
+      "activityBusy": "其他任务正在使用同一资源。请在任务中心确认该任务已结束后重试。",
       "retranslatePageMissing": "找不到要重新翻译的页面。",
       "pagesMissing": "找不到要翻译的页面。",
       "jobFailedTitle": "翻译任务失败",
@@ -556,7 +557,6 @@
     "savedToast": "设置已保存。",
     "saveFailed": "无法保存设置。",
     "reset": "设置已恢复为默认值。",
-    "defaultsLoaded": "默认值已载入草稿，保存后才会应用。",
     "resetFailed": "无法恢复默认设置。",
     "exportPreferencesSaveFailed": "无法保存导出设置。"
   },

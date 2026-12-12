@@ -59,7 +59,7 @@ describe("CodexAppServerClient", () => {
           threadId: "thread-1",
           turnId: "turn-1",
           itemId: "image-1",
-          imageGenerationDiagnostics: { codexVersion: "0.172.0" },
+          imageGenerationDiagnostics: { codexVersion: "0.177.3" },
         });
         const saved = readFileSync(join(root, "app.log"), "utf8");
         expect(saved).toContain('"itemId":"image-1"');
@@ -232,7 +232,7 @@ describe("CodexAppServerClient", () => {
         {
           resolveBinary: () => ({
             executablePath: "fake-codex",
-            packageVersion: "0.172.0",
+            packageVersion: "0.177.3",
             source: "packaged",
             packageName: "@openai/codex-win32-x64",
             triple: "x86_64-pc-windows-msvc",
@@ -334,9 +334,9 @@ describe("CodexAppServerClient", () => {
     ).toMatchObject({ text: "done", webSearchCount: 2 });
     expect(readLoginFailure({ error: "login denied" })).toBe("login denied");
     expect(readLoginFailure({ error: "   " })).toBe(
-      "Codex 로그인이 완료되지 않았습니다.",
+      "Codex에 다시 로그인해 주세요.",
     );
-    expect(readLoginFailure(null)).toBe("Codex 로그인이 완료되지 않았습니다.");
+    expect(readLoginFailure(null)).toBe("Codex에 다시 로그인해 주세요.");
   });
 
   it("preserves an upstream HTTP failure from a completed turn notification", () => {
@@ -722,7 +722,7 @@ async function startImageFailureFixture(delivery: string) {
     {
       resolveBinary: () => ({
         executablePath: "fake-codex",
-        packageVersion: "0.172.0",
+        packageVersion: "0.177.3",
         source: "packaged",
         packageName: "@openai/codex-win32-x64",
         triple: "x86_64-pc-windows-msvc",

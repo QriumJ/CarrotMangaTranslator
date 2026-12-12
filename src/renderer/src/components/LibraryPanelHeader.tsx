@@ -2,11 +2,16 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import type { LibrarySort } from "../lib/librarySort";
 import { Input } from "./ui/Field";
+import { IconButton } from "./ui/IconButton";
+import { CloseIcon } from "./ui/icons";
+import styles from "./LibraryTree.module.css";
 import { LibrarySortMenu } from "./LibrarySortMenu";
 import { SidebarSectionCollapseButton } from "./SidebarSectionCollapseButton";
+
 export function LibraryPanelHeader({
   searchDisabled,
   collapsed,
+  hasWorks,
   disclosureActions,
   otherPanelCollapsed,
   onSearchChange,
@@ -17,6 +22,7 @@ export function LibraryPanelHeader({
 }: {
   collapsed: boolean;
   searchDisabled: boolean;
+  hasWorks: boolean;
   disclosureActions: React.ReactNode;
   otherPanelCollapsed: boolean;
   onSearchChange: (query: string) => void;
@@ -29,24 +35,13 @@ export function LibraryPanelHeader({
   return (
     <div className="panel-header library-panel-header">
       <h2>{t("library.title")}</h2>
-      {!collapsed ? (
+      {!collapsed && (hasWorks || searchQuery) ? (
         <>
-          <label
-            className="library-search-shell"
-            aria-label={t("library.searchLabel")}
-          >
-            <SearchIcon />
-            <Input
-              disabled={searchDisabled}
-              className="library-search-input"
-              type="text"
-              value={searchQuery}
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder={t("library.searchPlaceholder")}
-              autoComplete="off"
-              spellCheck={false}
-            />
-          </label>
+          <LibrarySearchField
+            searchDisabled={searchDisabled}
+            searchQuery={searchQuery}
+            onSearchChange={onSearchChange}
+          />
           <LibrarySortMenu value={sort} onChange={onSortChange} />
           {disclosureActions}
         </>
@@ -58,6 +53,59 @@ export function LibraryPanelHeader({
         onToggle={onToggleOtherPanel}
         sectionTitle={t("common.pages")}
       />
+    </div>
+  );
+}
+
+function LibrarySearchField({
+  searchDisabled,
+  searchQuery,
+  onSearchChange,
+}: {
+  searchDisabled: boolean;
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+}): React.JSX.Element {
+  const { t } = useTranslation("components");
+  const searchRef = React.useRef<HTMLInputElement>(null);
+  const clearSearch = () => {
+    onSearchChange("");
+    searchRef.current?.focus();
+  };
+  return (
+    <div className="library-search-shell">
+      <label className={styles.searchField}>
+        <SearchIcon />
+        <Input
+          ref={searchRef}
+          aria-label={t("library.searchLabel")}
+          disabled={searchDisabled}
+          className="library-search-input"
+          type="text"
+          value={searchQuery}
+          onChange={(event) => onSearchChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || !searchQuery) return;
+            event.stopPropagation();
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+            event.preventDefault();
+            clearSearch();
+          }}
+          placeholder={t("library.searchPlaceholder")}
+          autoComplete="off"
+          spellCheck={false}
+        />
+      </label>
+      {searchQuery ? (
+        <IconButton
+          className={styles.clearSearch}
+          size="sm"
+          label={`${t("library.searchLabel")} · ${t("common.clear")}`}
+          onClick={clearSearch}
+        >
+          <CloseIcon size={16} />
+        </IconButton>
+      ) : null}
     </div>
   );
 }

@@ -24,6 +24,86 @@ beforeEach(() => {
 });
 
 describe("chapter display commands", () => {
+  it("only offers work export for a populated library, even with no chapter open", () => {
+    const options = { ...makeCommandOptions(), currentChapter: null };
+    const { result, rerender } = renderHook(
+      (hasLibraryWorks: boolean) =>
+        useAppCommands({ ...options, hasLibraryWorks }),
+      { initialProps: false },
+    );
+    expect(result.current.byId["open-share-export"].paletteVisible).toBe(false);
+    act(() => result.current.run("open-share-export"));
+    expect(options.openShareExport).not.toHaveBeenCalled();
+    rerender(true);
+    expect(result.current.byId["open-share-export"].paletteVisible).toBe(true);
+    act(() => result.current.run("open-share-export"));
+    expect(options.openShareExport).toHaveBeenCalledOnce();
+  });
+
+  it("leaves composition keys to the IME, links the active option and skips empty results", () => {
+    const options = makeCommandOptions();
+    const { result } = renderHook(() => useAppCommands(options));
+    const close = vi.fn();
+    render(
+      <CommandPalette
+        open
+        commands={result.current.paletteCommands}
+        onClose={close}
+      />,
+    );
+    const field = screen.getByRole("textbox", { name: "명령 검색" });
+    const rows = screen.getAllByRole("option");
+    const active = () => field.getAttribute("aria-activedescendant");
+    expect(field.getAttribute("aria-controls")).toBe(
+      screen.getByRole("listbox").id,
+    );
+    for (const key of ["Enter", "ArrowDown", "Escape"])
+      fireEvent.keyDown(field, { key, isComposing: true });
+    expect(close).not.toHaveBeenCalled();
+    expect(active()).toBe(rows[0].id);
+    fireEvent.keyDown(field, { key: "End" });
+    expect(active()).toBe(rows.at(-1)?.id);
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    expect(active()).toBe(rows.at(-1)?.id);
+    fireEvent.keyDown(field, { key: "Home" });
+    expect(active()).toBe(rows[0].id);
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    expect(active()).toBe(rows[1].id);
+    fireEvent.keyDown(field, { key: "ArrowUp" });
+    expect(active()).toBe(rows[0].id);
+    fireEvent.change(field, { target: { value: "미등록명령어zzzzz" } });
+    for (const key of ["ArrowDown", "Enter", "Home"])
+      fireEvent.keyDown(field, { key });
+    expect(active()).toBeNull();
+    expect(close).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: "PDF" } });
+    expect(
+      fireEvent.keyDown(field, { key: "Home", ctrlKey: true, shiftKey: true }),
+    ).toBe(true);
+    expect(fireEvent.keyDown(field, { key: "End" })).toBe(true);
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(options.openTranslationSource).toHaveBeenCalledOnce();
+    expect(close).toHaveBeenCalledOnce();
+  });
+  it("finds the shared source picker by input type", () => {
+    const options = makeCommandOptions();
+    const { result } = renderHook(() => useAppCommands(options));
+    render(
+      <CommandPalette
+        open
+        commands={result.current.paletteCommands}
+        onClose={vi.fn()}
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "명령 검색" });
+    for (const value of ["pdf", "링크", "CBZ", "URL", "ZIP"]) {
+      fireEvent.change(input, { target: { value } });
+      expect(screen.getByRole("option", { name: /새 원본 추가/ })).toBeTruthy();
+    }
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(options.openTranslationSource).toHaveBeenCalledOnce();
+  });
+
   it("registers the same add-pages command for a current chapter and blocks it while occupied", () => {
     const openAddChapterPages = vi.fn();
     const options = { ...makeCommandOptions(), openAddChapterPages };
@@ -169,6 +249,7 @@ describe("chapter display commands", () => {
 
 function makeCommandOptions() {
   return {
+    hasLibraryWorks: true,
     currentChapter: makeChapter(),
     jobActive: false,
     runAnalysis: vi.fn(),

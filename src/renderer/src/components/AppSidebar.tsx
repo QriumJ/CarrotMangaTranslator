@@ -1,4 +1,5 @@
 import { CompactPageNavigation } from "./CompactPageNavigation";
+import styles from "./AppSidebar.module.css";
 import type {
   LibraryContextActions,
   LibraryReorderActions,
@@ -21,8 +22,7 @@ import { LibraryTree } from "./LibraryTree";
 import { PageList } from "./PageList";
 import { ActionMenu } from "./ui/ActionMenu";
 import { IconButton } from "./ui/IconButton";
-import { ResizeHandle } from "./ui/ResizeHandle";
-import { SidebarWidthResizer } from "./SidebarWidthResizer";
+import { SidebarSplitHandle, SidebarWidthResizer } from "./SidebarWidthResizer";
 import { MacAlphaBadge } from "./MacAlphaBadge";
 import {
   resolveAppCommandLabel,
@@ -32,7 +32,6 @@ import {
 } from "../lib/appCommandTypes";
 import { useContextRailExpansion } from "./useContextRailExpansion";
 import {
-  measureLibrarySplitPercent,
   useSidebarPanelLayout,
   type SidebarPanelLayout,
 } from "./useSidebarPanelLayout";
@@ -92,6 +91,9 @@ function SidebarAside(props: AppSidebarProps): React.JSX.Element {
   const layout = useSidebarPanelLayout();
   const { t } = useTranslation("components");
   const hasChapter = Boolean(props.currentChapter);
+  const splitResizable =
+    layout.collapsedPanel === null &&
+    Boolean(props.currentChapter?.pages.length);
   const toggleLabel = t(
     contextExpanded ? "sidebar.hideNavigator" : "sidebar.showNavigator",
   );
@@ -104,7 +106,9 @@ function SidebarAside(props: AppSidebarProps): React.JSX.Element {
         "sidebar",
         hasChapter ? "has-chapter" : "",
         contextExpanded ? "is-context-expanded" : "",
-        layout.librarySplit === null ? "" : "has-custom-split",
+        splitResizable && layout.librarySplit !== null
+          ? "has-custom-split"
+          : "",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -124,19 +128,25 @@ function SidebarAside(props: AppSidebarProps): React.JSX.Element {
       ) : null}
       {hasChapter ? <CompactPageNavigation {...props} /> : null}
       <MacAlphaBadge />
-      <LibrarySidebarContent {...props} layout={layout} />
+      <LibrarySidebarContent
+        {...props}
+        layout={layout}
+        splitResizable={splitResizable}
+      />
     </aside>
   );
 }
 
 function LibrarySidebarContent({
   layout,
+  splitResizable,
   ...props
-}: AppSidebarProps & { layout: SidebarPanelLayout }): React.JSX.Element {
+}: AppSidebarProps & {
+  layout: SidebarPanelLayout;
+  splitResizable: boolean;
+}): React.JSX.Element {
   const { collapsedPanel, toggleLibraryContent, togglePageContent } = layout;
   const actions = useStableSidebarActions(props);
-  const splitResizable =
-    collapsedPanel === null && Boolean(props.currentChapter?.pages.length);
   return (
     <>
       <SidebarToolbar
@@ -199,34 +209,6 @@ function LibrarySidebarContent({
         onToggleOtherPanel={toggleLibraryContent}
       />
     </>
-  );
-}
-
-function SidebarSplitHandle({
-  layout,
-}: {
-  layout: SidebarPanelLayout;
-}): React.JSX.Element {
-  const { t } = useTranslation("components");
-  return (
-    <ResizeHandle
-      orientation="horizontal"
-      className="sidebar-split-handle"
-      label={t("sidebar.resizeSplit")}
-      title={t("sidebar.resizeSplitHint")}
-      valueNow={
-        layout.librarySplit === null
-          ? undefined
-          : Math.round(layout.librarySplit * 100)
-      }
-      valueMin={0}
-      valueMax={100}
-      measureValue={measureLibrarySplitPercent}
-      onResizeStart={layout.onSplitResizeStart}
-      onResize={layout.onSplitResize}
-      onResizeEnd={layout.onSplitResizeEnd}
-      onReset={layout.resetSplit}
-    />
   );
 }
 
@@ -294,10 +276,13 @@ function SidebarToolbar({
   const settingsLabel = label("open-settings", t("common.settings"));
   const chatLabel = label("open-chat", t("chat.open"));
   return (
-    <section className="toolbar">
+    <section className={styles.toolbar}>
       <ActionMenu
         label={t("sidebar.addSource")}
-        triggerIcon={<IconPlus size={16} aria-hidden="true" />}
+        triggerClassName={styles.addSource}
+        triggerIcon={
+          <IconPlus className={styles.addIcon} size={16} aria-hidden="true" />
+        }
         disabled={jobActive}
         items={[
           {
@@ -310,7 +295,7 @@ function SidebarToolbar({
           },
         ]}
       />
-      <div className="toolbar-icons">
+      <div className={styles.toolbarIcons}>
         {chatAvailable && onOpenChat ? (
           <IconButton label={chatLabel} onClick={onOpenChat}>
             <IconMessageCircle size={18} aria-hidden="true" />

@@ -26,6 +26,19 @@ afterEach(() => {
 });
 
 describe("library work disclosure", () => {
+  it("keeps search available for zero matches but hides unused tools before import", () => {
+    const view = renderTree({ library: { workOrder: [], works: [] } });
+    expect(screen.queryByRole("textbox", { name: "보관함 검색" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /정렬:/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "모든 작품 접기" })).toBeNull();
+    expect(screen.getByRole("button", { name: "페이지 접기" })).toBeTruthy();
+    rerender(view, { library: makeLibrary() });
+    search("미등록 작품");
+    expect(screen.getByText("검색 결과가 없습니다.")).toBeTruthy();
+    search("");
+    expect(isExpanded("Alpha")).toBe(true);
+  });
+
   it("allows keyboard drag cancellation after expanding a folded work", async () => {
     seedCollapsed(["work-a"]);
     const onReorderChapter = vi.fn();
@@ -45,6 +58,61 @@ describe("library work disclosure", () => {
     );
     expect(onReorderChapter).not.toHaveBeenCalled();
     expect(isExpanded("Alpha")).toBe(true);
+  });
+
+  it("clears search with Escape only after composition ends and restores saved folds", () => {
+    seedCollapsed(["work-a"]);
+    renderTree();
+    const input = screen.getByRole("textbox", { name: "보관함 검색" });
+    input.focus();
+    expect(fireEvent.keyDown(input, { key: "Escape" })).toBe(true);
+    search("A-1");
+    fireEvent.keyDown(input, { key: "Enter" });
+    fireEvent.keyDown(input, { key: "Escape", isComposing: true });
+    fireEvent.keyDown(input, { key: "Escape", keyCode: 229 });
+    expect(input).toHaveProperty("value", "A-1");
+    expect(isExpanded("Alpha")).toBe(true);
+    expect(fireEvent.keyDown(input, { key: "Escape" })).toBe(false);
+    expect(input).toHaveProperty("value", "");
+    expect(isExpanded("Alpha")).toBe(false);
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("returns focus to the search box when clearing an empty result", () => {
+    renderTree();
+    search("없는 제목");
+    const clear = bulkButton("보관함 검색 · 비우기");
+    clear.focus();
+    fireEvent.click(clear);
+    expect(document.activeElement).toBe(
+      screen.getByRole("textbox", { name: "보관함 검색" }),
+    );
+    expect(clear.isConnected).toBe(false);
+    expect(screen.getByText("B-1")).toBeTruthy();
+  });
+
+  it("moves real focus between sort criteria and returns to the trigger on Escape", async () => {
+    renderTree();
+    const trigger = screen.getByRole("button", { name: /정렬:/ });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const options = screen.getAllByRole("menuitemradio");
+    expect(document.activeElement).toBe(options[0]);
+    expect(options.every((option) => option.tabIndex === -1)).toBe(true);
+    fireEvent.keyDown(options[0], { key: "ArrowDown" });
+    expect(document.activeElement).toBe(options[1]);
+    expect(options[0].getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(options[1]);
+    fireEvent.keyDown(options[1], { key: "ArrowLeft" });
+    expect(trigger.getAttribute("aria-label")).toContain("이름 오름차순");
+    fireEvent.keyDown(options[1], { key: "ArrowRight" });
+    expect(trigger.getAttribute("aria-label")).toContain("이름 내림차순");
+    fireEvent.keyDown(options[1], { key: "Escape" });
+    expect(document.activeElement).toBe(trigger);
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    const current = screen.getByRole("menuitemradio", { name: "이름" });
+    expect(document.activeElement).toBe(current);
+    fireEvent.keyDown(current, { key: "Tab" });
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
   it("starts expanded, folds one work and restores the fold after remount", () => {

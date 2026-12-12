@@ -30,7 +30,7 @@ const grokMissing: GrokAccount = {
 const grokConnected: GrokAccount = {
   authenticated: true,
   runtimeInstalled: true,
-  version: "1.0.77",
+  version: "1.0.106",
   models: [
     {
       id: "grok-build",
@@ -193,7 +193,7 @@ describe("Grok app-chat account management", () => {
       screen.getByRole("button", { name: "다시 내려받고 Grok 로그인" }),
     );
     expect(
-      await screen.findByText("Grok 연결됨 · Grok Build 1.0.77"),
+      await screen.findByText("Grok 연결됨 · Grok Build 1.0.106"),
     ).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
 
@@ -245,9 +245,12 @@ describe("Grok in app chat", () => {
     await waitFor(() => expect(create).toHaveBeenCalledWith("grok"));
     expect(await screen.findByText("번역을 확인했습니다.")).toBeTruthy();
     expect(screen.getByText("Grok", { selector: "strong" })).toBeTruthy();
+    const history = screen.getByRole("combobox", { name: "이전 대화" });
+    expect(history.textContent).toBe("Grok 대화");
+    fireEvent.click(history);
     expect(
-      screen.getByRole("combobox", { name: "이전 대화" }).textContent,
-    ).toContain("Grok · Grok 대화");
+      await screen.findByRole("option", { name: "Grok · Grok 대화" }),
+    ).toBeTruthy();
     expect(
       screen.getByRole("button", { name: /모델·추론 수준/ }).textContent,
     ).toContain("Grok · Grok Build");
